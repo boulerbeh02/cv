@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KACHBOUT BOULERBAH - Web Developer</title>
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" type="image/png">
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Kachbout Boulerbah - Front-End Web Developer from Djelfa, Algeria. Skilled in HTML, CSS, and JavaScript.">
+  <meta name="keywords" content="Web Developer, Front-End, HTML, CSS, JavaScript, Portfolio, Djelfa, Algeria">
+  <meta property="og:title" content="Kachbout Boulerbah - Web Developer">
+  <meta property="og:description" content="Front-End Web Developer portfolio showcasing projects and skills.">
+  <meta property="og:image" content="https://cdn-icons-png.flaticon.com/512/1055/1055687.png">
+  <meta property="og:type" content="website">
+
+  <style>
+    :root {
+      --primary-color: #4b0082;
+      --accent-color: #3b82f6;
+      --bg-color: #f0f4f8;
+      --text-color: #1f2937;
+      --card-bg: #ffffff;
+      --transition-speed: 0.4s;
+    }
+
+    .dark-theme {
+      --bg-color: #1f2937;
+      --text-color: #f0f4f8;
+      --card-bg: #374151;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      transition: background-color var(--transition-speed), color var(--transition-speed);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+      color: #fff;
+      padding: 60px 20px;
+      text-align: center;
+      animation: fadeInDown 1s ease forwards;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      opacity: 0;
+      animation: fadeIn 1s ease 0.8s forwards;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: var(--card-bg);
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 999;
+    }
+
+    nav a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent-color);
+    }
+
+    main {
+      padding: 100px 20px 40px;
+      max-width: 1000px;
+      margin: auto;
+      display: grid;
+      gap: 30px;
+    }
+
+    section {
+      background-color: var(--card-bg);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    h2 {
+      color: var(--primary-color);
+      margin-bottom: 12px;
+      font-size: 1.5rem;
+      border-left: 4px solid var(--accent-color);
+      padding-left: 10px;
+    }
+
+    ul {
+      list-style-type: disc;
+      padding-left: 20px;
+    }
+
+    ul li {
+      margin-bottom: 8px;
+    }
+
+    .project {
+      margin-bottom: 15px;
+    }
+
+    .project h3 {
+      margin-bottom: 5px;
+      color: var(--accent-color);
+      transition: transform 0.3s, color 0.3s;
+    }
+
+    .project:hover h3 {
+      transform: scale(1.05);
+      color: var(--primary-color);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: var(--card-bg);
+      font-size: 0.9rem;
+      color: var(--text-color);
+    }
+
+    a {
+      color: var(--accent-color);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      color: #1d4ed8;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: var(--accent-color);
+      color: #ffffff85;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      z-index: 999;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 2.2rem; }
+      main { padding: 80px 15px 30px; }
+      nav { gap: 10px; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <button class="theme-toggle" onclick="toggleTheme()">Toggle Theme</button>
+
+  <header>
+    <h1>KACHBOUT BOULERBAH</h1>
+    <p>Front-End Web Developer</p>
+  </header>
+
+  <main>
+    <!-- About Me -->
+    <section id="about" class="reveal">
+      <h2>About Me</h2>
+      <p>Hello! I am Kachbout Boulerbah, a passionate Front-End Web Developer from Djelfa, Algeria. I love crafting beautiful, responsive, and user-friendly websites that provide excellent user experiences. My journey in web development started with HTML and CSS, and I have progressively mastered JavaScript and modern frameworks.</p>
+      <p>I am a problem solver at heart and constantly seek to improve my skills. I enjoy experimenting with new technologies, optimizing website performance, and creating designs that are both functional and aesthetically pleasing. My goal is to deliver projects that not only meet client requirements but also delight users.</p>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="reveal">
+      <h2>Skills</h2>
+      <ul>
+        <li><strong>HTML5 & Semantic Markup:</strong> Building structured, accessible, and SEO-friendly websites.</li>
+        <li><strong>CSS3 & Responsive Design:</strong> Crafting modern, visually appealing layouts that work on any device.</li>
+        <li><strong>JavaScript (ES6+):</strong> Implementing interactive features, DOM manipulation, and dynamic content.</li>
+        <li><strong>Git & GitHub:</strong> Version control and collaboration on projects using Git workflows.</li>
+        <li><strong>Web Performance Optimization:</strong> Improving loading speed, reducing render-blocking, and enhancing user experience.</li>
+      </ul>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="reveal">
+      <h2>Projects</h2>
+      <div class="project">
+        <h3>Personal Portfolio Website</h3>
+        <p>A fully responsive portfolio showcasing my skills, projects, and contact information. Built using HTML, CSS, and JavaScript with a focus on modern design and accessibility.</p>
+        <p><strong>Features:</strong> Responsive layout, dark/light theme toggle, smooth scrolling, and animated section reveals.</p>
+      </div>
+      <div class="project">
+        <h3>Landing Page Template</h3>
+        <p>A minimal and modern landing page template, ideal for startups and personal projects. Developed using Flexbox, CSS Grid, and advanced CSS animations.</p>
+        <p><strong>Features:</strong> Clean design, responsive sections, optimized images, and interactive buttons.</p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+      <h2>Contact</h2>
+      <p>If you want to collaborate, discuss a project, or just say hi, feel free to reach out!</p>
+      <p>Email: <a href="mailto:lord.nimo14@gmail.com">lord.nimo14@gmail.com</a></p>
+      <p>Location: Djelfa, Algeria</p>
+      <p>Connect with me on social media:</p>
+      <ul>
+        <li><a href="https://www.facebook.com/profile.php?id=61584773705141" target="_blank">Facebook Profile</a></li>
+        <li><a href="https://www.linkedin.com/in/yourprofile" target="_blank">LinkedIn</a></li>
+        <li><a href="https://github.com/yourgithub" target="_blank">GitHub</a></li>
+      </ul>
+      <p>I am always open to networking, freelance projects, or just exchanging ideas about web development and technology. Don’t hesitate to reach out!</p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 KACHBOUT BOULERBAH. Built with ❤ and HTML/CSS/JS.
+  </footer>
+
+  <script>
+    // Dark Mode
+    if(localStorage.getItem('theme') === 'dark') document.body.classList.add('dark-theme');
+
+    function toggleTheme() {
+      const body = document.body;
+      body.classList.toggle('dark-theme');
+      localStorage.setItem('theme', body.classList.contains('dark-theme') ? 'dark' : 'light');
+    }
+
+    // Smooth Scroll for nav links
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(link.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Reveal sections with Intersection Observer
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
